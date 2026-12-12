@@ -23,17 +23,3 @@ That removed a large amount of scope from the roadmap. The durable ingest pipeli
 The uncomfortable design question underneath this is the dependency. If MPC changes its access model, or retires a collection, my catalog has broken items. In practice STAC items are cheap to re-point, if I had to move a collection's hrefs to a mirror, it's a database update rather than a re-ingest, and I could script the cutover in a day. MPC itself is stable enough, backed well enough, that the operational risk is smaller than the risk of me running my own ingest of the same data at a fraction of the resourcing. But it is a real dependency, and I've been writing down the specific things I'd need to do if it went away, so the answer doesn't have to be improvised if it does.
 
 What's stayed with me from this is the question of what's worth owning when the infrastructure below you is maintained better than you could manage. Owning more feels like a safer default, until you try to keep it running at the quality somebody else is already delivering. The parts worth owning are the domain-specific ones, the catalog of things you care about, the derivative products, the query patterns your users actually use. Those parts are almost always a smaller slice than the platform you first imagine building.
-
----
-
-## TL;DR (LinkedIn)
-
-I spent a week trying to pull NASA MODIS and UCSB CHIRPS into Azure blob so I could build a STAC catalog over my own bytes. It was going badly; NASA CMR's signed URLs expire mid-transfer, MODIS ships as HDF4, and I was going to pay storage and egress for imagery that already exists in a better-curated form elsewhere.
-
-Then I opened Microsoft Planetary Computer one evening and found MODIS, Landsat, Sentinel-2 — all staged in Azure blob, COG-tiled, with STAC metadata and signed SAS tokens on request. CHIRPS wasn't there, but the painful half of the problem had been solved by somebody with more resourcing than me.
-
-The reframing that mattered: STAC items are just JSON, and the `href` on an asset can point at any URL, including somebody else's blob. The catalog and the storage are separate concerns in STAC by design. I had collapsed them in my head because my first model of "a data platform" implied owning the data.
-
-So pgSTAC now runs in my environment. MODIS items point at MPC blobs through a small signed-URL service on my side. CHIRPS items point at my own blob, populated by an Azure Batch job that pulls the UCSB releases on a schedule. Derivative products sit alongside them.
-
-The question underneath this is what's worth owning when the infrastructure below you is maintained better than you could. For me the answer ended up smaller than I'd assumed, the catalog, one custom ingest, and the derivative products. The rest can live wherever a stable signed URL points.
