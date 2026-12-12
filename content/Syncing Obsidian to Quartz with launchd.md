@@ -1,3 +1,7 @@
+---
+date: 2026-04-26
+---
+
 I write in Obsidian. I deploy with Quartz. The two directories are not the same directory, and I did not want to manually move files between them. I wanted a way in which I could do this, automatically ✨
 
 Thing is Obsidian's vault live in one directory and the Quartz content directory in another. They have to be separate, because Quartz spits out `node_modules/`, `.quartz-cache/`, and `public/`, none of which I want Obsidian Sync trying to ingest. 

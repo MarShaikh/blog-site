@@ -1,3 +1,7 @@
+---
+date: 2026-04-22
+---
+
 I had deployed a STAC API to Azure and it was mostly working. The endpoints responded, the collections were registered, and most of the items I tried to post through the Transaction extension were being accepted. A few of them, though, came back with a 400 Bad Request, and the body of the response said only "Invalid request," without pointing at a field or including a schema path.
 
 It took me three days to find the cause. When I found it, the fix was one line.
