@@ -1,3 +1,7 @@
+---
+date: 2026-06-01
+---
+
 > *This write-up is from a talk by Elicit AI @ Code w/ Claude in London on how they make their AI responses trustworthy and verifiable with a custom DSL (Domain Specific Language)*
 
 ### Trust Problem - Process?

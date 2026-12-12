@@ -1,3 +1,7 @@
+---
+date: 2026-04-22
+---
+
 For a week I was trying to put NASA satellite data into Azure blob storage. I needed CHIRPS rainfall and MODIS imagery for a disease forecasting platform, and the obvious plan was to pull one from NASA and another from UCSB, stage them in blob, and build a STAC catalog over my own bytes. It felt like the honest way to do things. You run a data platform, you host the data.
 
 It was going badly. NASA's CMR returns signed URLs that expire, so any ingest pipeline has to refresh tokens partway through a transfer, and you have to handle partial failures cleanly because a multi-gigabyte download can hit the expiry at the worst possible moment. MODIS comes as HDF4, an archive format from the mid-90s that much of modern geospatial tooling no longer parses cleanly — you end up going through GDAL with specific drivers and hoping the subdataset names match what your code expects. CHIRPS is easier, but it's large, and I was going to be paying Azure egress and storage for data that already exists in a better-curated form elsewhere. I had written the bones of a scheduled ingest in a Terraform-managed Function App, and every time I fixed one thing another broke, and at some point I started to feel like I was reimplementing a service that ought to be someone else's job.
